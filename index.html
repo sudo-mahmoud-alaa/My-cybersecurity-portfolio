@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mahmoud Alaa Mohamed — Cybersecurity Student specializing in Web Application Penetration Testing (WAPT), vulnerability research, and hands-on web security labs." />
+  <meta name="keywords" content="Mahmoud Alaa, Cybersecurity, Web Application Penetration Testing, WAPT, Vulnerability Research, PortSwigger, Burp Suite, Ethical Hacking" />
+  <meta name="author" content="Mahmoud Alaa Mohamed" />
+  <meta name="theme-color" content="#090C15" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mahmoud Alaa Mohamed — Cybersecurity & WAPT Portfolio" />
+  <meta property="og:description" content="I Explore the Weak Points of the Web. Cybersecurity student focused on Web Application Penetration Testing and vulnerability research." />
+  <meta property="og:type" content="website" />
+
+  <title data-i18n="pageTitle">Mahmoud Alaa Mohamed — Cybersecurity & WAPT Portfolio</title>
+
+  <!-- Inline SVG Shield Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L56 14V31C56 46 45 56 32 60C19 56 8 46 8 31V14L32 4Z' fill='%23090C15' stroke='%23FF5A3C' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23F4F6FB' font-family='sans-serif' font-weight='700' font-size='20'%3EMA%3C/text%3E%3C/svg%3E" />
+
+  <!-- Typography: Space Grotesk, Plus Jakarta Sans, JetBrains Mono, Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Animated Security Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-emblem">
+        <svg class="shield-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path class="shield-path" d="M32 5L55 15V31C55 45.5 44.8 55.2 32 59C19.2 55.2 9 45.5 9 31V15L32 5Z" stroke="url(#preloaderGrad)" stroke-width="2.5" />
+          <defs>
+            <linearGradient id="preloaderGrad" x1="9" y1="5" x2="55" y2="59" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF5A3C" />
+              <stop offset="0.55" stop-color="#7C5CFF" />
+              <stop offset="1" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="preloader-ma">MA</span>
+      </div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <p class="preloader-status" data-i18n="preloaderStatus">INITIALIZING WAPT RESEARCH INTERFACE...</p>
+    </div>
+  </div>
+
+  <!-- Interactive Network Canvas Background -->
+  <canvas id="bg-network" class="bg-network" aria-hidden="true"></canvas>
+
+  <!-- Subtle Ambient Aurora Orbs -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-coral"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-cyan"></div>
+  </div>
+
+  <!-- Custom Cursor Glow (Desktop Fine Pointer) -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       A. NAVIGATION HEADER
+  ====================================================================== -->
+  <header id="header" class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Mahmoud Alaa Home">
+        <span class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 3L35 9.5V19.5C35 28.8 28.4 35.1 20 37.5C11.6 35.1 5 28.8 5 19.5V9.5L20 3Z" stroke="url(#navShieldGrad)" stroke-width="2" fill="rgba(124,92,255,0.10)"/>
+            <defs>
+              <linearGradient id="navShieldGrad" x1="5" y1="3" x2="35" y2="37.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF5A3C"/>
+                <stop offset="0.55" stop-color="#7C5CFF"/>
+                <stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-initials">MA</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="nav-brand-name">Mahmoud Alaa</span>
+          <span class="brand-sub" data-i18n="nav.brandSub">WAPT Student</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="#expertise" class="nav-link" data-i18n="nav.expertise">Expertise</a></li>
+          <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#labs" class="nav-link" data-i18n="nav.labs">Labs</a></li>
+          <li><a href="#terminal" class="nav-link" data-i18n="nav.terminal">Terminal</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language Toggle -->
+        <button id="lang-toggle" class="icon-pill" type="button" aria-label="Switch Language" title="Switch Language">
+          <span class="lang-code" id="lang-code-label">AR</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="icon-pill icon-only" type="button" aria-label="Toggle Dark or Light Theme" title="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Contact CTA -->
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta" data-magnetic data-i18n="nav.contact">Contact Me</a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link" data-i18n="nav.about">About</a></li>
+        <li><a href="#expertise" class="mobile-nav-link" data-i18n="nav.expertise">Expertise</a></li>
+        <li><a href="#skills" class="mobile-nav-link" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#labs" class="mobile-nav-link" data-i18n="nav.labs">Labs</a></li>
+        <li><a href="#terminal" class="mobile-nav-link" data-i18n="nav.terminal">Terminal</a></li>
+        <li><a href="#contact" class="btn btn-primary mobile-nav-cta" data-i18n="nav.contact">Contact Me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         B. HERO SECTION
+    ==================================================================== -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <!-- Left Column: Editorial Identity -->
+        <div class="hero-content">
+          <div class="status-pill reveal-hero">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Faculty of Science · IT Dept · WAPT Student</span>
+          </div>
+
+          <h1 class="hero-headline reveal-hero" data-i18n="hero.headline">
+            I Explore the Weak Points of the Web.
+          </h1>
+
+          <p class="hero-subtext reveal-hero" data-i18n="hero.subtext">
+            I'm Mahmoud Alaa, a cybersecurity student passionate about Web Application Penetration Testing, vulnerability research, and understanding how web applications can be secured.
+          </p>
+
+          <div class="hero-actions reveal-hero">
+            <a href="#expertise" class="btn btn-primary" data-magnetic>
+              <span data-i18n="hero.ctaPrimary">Explore My Journey</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#terminal" class="btn btn-outline" data-magnetic>
+              <span class="mono-prefix">&gt;_</span>
+              <span data-i18n="hero.ctaTerminal">Launch Terminal</span>
+            </a>
+            <a href="assets/Mahmoud-Alaa-CV.pdf" download class="btn btn-ghost" data-magnetic>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true">
+                <path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 16h12" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="hero.ctaCv">Download CV</span>
+            </a>
+          </div>
+
+          <!-- Technical Telemetry Meta Strip -->
+          <div class="hero-meta reveal-hero">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaFocusLabel">Current Focus</span>
+              <span class="meta-value" data-i18n="hero.metaFocusValue">Web Application Pentesting</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaLabLabel">Active Labs</span>
+              <span class="meta-value" data-i18n="hero.metaLabValue">PortSwigger Academy</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="hero.metaMindsetLabel">Mindset</span>
+              <span class="meta-value accent-text" data-i18n="hero.metaMindsetValue">Learn. Test. Improve.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Security Research HUD -->
+        <div class="hero-visual reveal-hero" data-parallax>
+          <div class="hud-frame">
+            <!-- Top HUD Bar -->
+            <div class="hud-topbar">
+              <div class="hud-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="hud-title" data-i18n="hero.radarLabel">LIVE LAB TELEMETRY</span>
+              <span class="hud-live-badge">
+                <span class="pulse-ring"></span>
+                <span data-i18n="hero.radarStatus">SCANNING SANDBOX</span>
+              </span>
+            </div>
+
+            <!-- Animated Radar Scanner + Network Telemetry -->
+            <div class="hud-body">
+              <div class="radar-panel" aria-hidden="true">
+                <div class="radar-circle">
+                  <div class="radar-ring ring-1"></div>
+                  <div class="radar-ring ring-2"></div>
+                  <div class="radar-ring ring-3"></div>
+                  <div class="radar-crosshair-x"></div>
+                  <div class="radar-crosshair-y"></div>
+                  <div class="radar-sweep"></div>
+                  <div class="radar-center"></div>
+                  <span class="radar-blip blip-1" title="SQLi Lab Node"></span>
+                  <span class="radar-blip blip-2" title="XSS Lab Node"></span>
+                  <span class="radar-blip blip-3" title="IDOR Lab Node"></span>
+                </div>
+                <div class="radar-metrics">
+                  <div class="metric-chip"><span>PROTO</span><strong>HTTP/2</strong></div>
+                  <div class="metric-chip"><span>PROXY</span><strong>:8080</strong></div>
+                  <div class="metric-chip"><span>ENV</span><strong>KALI</strong></div>
+                </div>
+              </div>
+
+              <!-- Live Cycling HTTP Request / Response Inspector -->
+              <div class="http-inspector" id="http-inspector" aria-live="polite">
+                <div class="http-header-row">
+                  <span class="http-tag" id="http-tag">LAB // SQLi ANALYSIS</span>
+                  <span class="http-status ok" id="http-status">200 OK</span>
+                </div>
+                <div class="http-request-line">
+                  <span class="http-method" id="http-method">GET</span>
+                  <code class="http-endpoint" id="http-endpoint">/filter?category=Gifts' OR 1=1--</code>
+                </div>
+                <div class="http-host">Host: <span id="http-host">academy-lab.local</span></div>
+                <ul class="http-headers-list" id="http-headers-list"></ul>
+                <p class="http-note" id="http-note"></p>
+                <div class="http-switcher" id="http-switcher" role="tablist" aria-label="Switch HTTP sample">
+                  <button type="button" class="http-dot active" data-sample="0" aria-label="SQLi Lab Sample"></button>
+                  <button type="button" class="http-dot" data-sample="1" aria-label="XSS Lab Sample"></button>
+                  <button type="button" class="http-dot" data-sample="2" aria-label="IDOR Lab Sample"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Security Status Cards -->
+          <div class="float-card float-card-1">
+            <div class="float-icon coral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong data-i18n="hero.floatCard1Title">Burp Repeater</strong>
+              <span data-i18n="hero.floatCard1Sub">HTTP Request & Response Analysis</span>
+            </div>
+          </div>
+
+          <div class="float-card float-card-2">
+            <div class="float-icon violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <div>
+              <strong data-i18n="hero.floatCard2Title">OWASP Study Track</strong>
+              <span data-i18n="hero.floatCard2Sub">SQLi · XSS · IDOR · Access Control</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         C. ABOUT ME SECTION
+    ==================================================================== -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="about.eyebrow">01 // ABOUT ME</span>
+          <h2 class="section-title" data-i18n="about.title">Curiosity Is My Favorite Exploit.</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Profile Visual Frame -->
+          <div class="about-media reveal-up">
+            <div class="profile-frame" data-tilt>
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <img src="assets/profile.jpg" alt="Mahmoud Alaa Mohamed — Cybersecurity Student" class="profile-img" loading="lazy" />
+              <div class="profile-overlay-badge">
+                <span class="status-dot"></span>
+                <span data-i18n="about.imgBadge">IT Student · WAPT Focus</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative & Academic Details -->
+          <div class="about-content reveal-up">
+            <div class="about-bio">
+              <p class="lead-text" data-i18n="about.p1">
+                I'm Mahmoud Alaa Mohamed, a student at the Faculty of Science, Information Technology Department.
+              </p>
+              <p data-i18n="about.p2">
+                I'm passionate about cybersecurity and particularly interested in understanding how web applications work, identifying their weaknesses, and learning how to secure them.
+              </p>
+              <p data-i18n="about.p3">
+                My current focus is Web Application Penetration Testing. I continuously improve my skills through practical labs, security research, and hands-on experimentation.
+              </p>
+            </div>
+
+            <div class="info-cards-grid">
+              <div class="info-card">
+                <span class="info-label" data-i18n="about.eduLabel">Education</span>
+                <strong class="info-value" data-i18n="about.eduValue">Faculty of Science — Information Technology Department</strong>
+              </div>
+              <div class="info-card">
+                <span class="info-label" data-i18n="about.specLabel">Current Specialization</span>
+                <strong class="info-value" data-i18n="about.specValue">Web Application Penetration Testing (WAPT)</strong>
+              </div>
+              <div class="info-card info-card-wide">
+                <span class="info-label" data-i18n="about.statusLabel">Current Stage</span>
+                <strong class="info-value" data-i18n="about.statusValue">Cybersecurity Student · Active Hands-On Learner</strong>
+              </div>
+            </div>
+
+            <div class="interests-block">
+              <h3 class="interests-title" data-i18n="about.interestsTitle">Professional Interests</h3>
+              <div class="tag-cloud" id="interests-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         D. AREAS OF EXPERTISE (STUDY & PRACTICE)
+    ==================================================================== -->
+    <section id="expertise" class="section expertise-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="expertise.eyebrow">02 // AREAS OF STUDY &amp; PRACTICE</span>
+          <h2 class="section-title" data-i18n="expertise.title">Building Offensive &amp; Defensive Intuition</h2>
+          <p class="section-subtitle" data-i18n="expertise.subtitle">
+            The domains and vulnerability classes below represent my active areas of study, lab practice, and technical research—not claims of real-world production discoveries.
+          </p>
+        </div>
+
+        <!-- 5 Core Study Pillars -->
+        <div class="pillars-grid" id="pillars-grid"></div>
+
+        <!-- Vulnerability Study Matrix -->
+        <div class="matrix-shell reveal-up">
+          <div class="matrix-top">
+            <div>
+              <h3 class="matrix-title" data-i18n="expertise.matrixTitle">Vulnerability Study Matrix</h3>
+              <p class="matrix-hint" data-i18n="expertise.matrixHint">Select a category to filter — all items reflect active study &amp; lab practice.</p>
+            </div>
+            <div class="filter-pills" id="vuln-filters" role="tablist" aria-label="Filter vulnerability categories">
+              <button type="button" class="filter-pill active" data-filter="all" data-i18n="expertise.filters.all">All Categories</button>
+              <button type="button" class="filter-pill" data-filter="injection" data-i18n="expertise.filters.injection">Injection</button>
+              <button type="button" class="filter-pill" data-filter="access" data-i18n="expertise.filters.access">Access &amp; Auth</button>
+              <button type="button" class="filter-pill" data-filter="server" data-i18n="expertise.filters.server">Server-Side</button>
+              <button type="button" class="filter-pill" data-filter="config" data-i18n="expertise.filters.config">Logic &amp; Config</button>
+            </div>
+          </div>
+
+          <div class="vuln-grid" id="vuln-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         E. TECHNICAL SKILLS & TOOLKIT
+    ==================================================================== -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="skills.eyebrow">03 // TECHNICAL SKILLS &amp; TOOLKIT</span>
+          <h2 class="section-title" data-i18n="skills.title">Languages, Web Stack &amp; Security Tools</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">
+            Core programming languages, web technologies, networking fundamentals, and offensive security tools I use in my daily learning and lab sessions.
+          </p>
+        </div>
+
+        <div class="skill-tabs reveal-up" id="skill-tabs" role="tablist" aria-label="Skill Categories">
+          <button type="button" class="skill-tab active" data-cat="all" data-i18n="skills.tabs.all">All Skills</button>
+          <button type="button" class="skill-tab" data-cat="programming" data-i18n="skills.tabs.programming">Programming</button>
+          <button type="button" class="skill-tab" data-cat="web" data-i18n="skills.tabs.web">Web Development</button>
+          <button type="button" class="skill-tab" data-cat="tools" data-i18n="skills.tabs.tools">Cybersecurity Tools</button>
+          <button type="button" class="skill-tab" data-cat="fundamentals" data-i18n="skills.tabs.fundamentals">Fundamentals</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         F. PRACTICAL LABS & LEARNING
+    ==================================================================== -->
+    <section id="labs" class="section labs-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="labs.eyebrow">04 // PRACTICAL LABS &amp; LEARNING</span>
+          <h2 class="section-title" data-i18n="labs.title">Hands-On Practice &amp; Learning Log</h2>
+          <p class="section-subtitle" data-i18n="labs.subtitle">
+            Consistent daily practice in legal, controlled lab environments to turn theoretical security concepts into practical technical fluency.
+          </p>
+        </div>
+
+        <div class="labs-tracks-grid">
+          <!-- PortSwigger Track -->
+          <article class="lab-track-card reveal-up" data-tilt>
+            <div class="lab-card-head">
+              <div class="lab-icon coral">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <span class="lab-badge" data-i18n="labs.psBadge">Active Lab Track</span>
+            </div>
+            <h3 data-i18n="labs.psTitle">PortSwigger Web Security Academy</h3>
+            <ul class="lab-checklist" id="ps-checklist"></ul>
+          </article>
+
+          <!-- Personal Practice Track -->
+          <article class="lab-track-card reveal-up" data-tilt>
+            <div class="lab-card-head">
+              <div class="lab-icon violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </div>
+              <span class="lab-badge violet-badge" data-i18n="labs.prBadge">Daily Routine</span>
+            </div>
+            <h3 data-i18n="labs.prTitle">Personal Practice &amp; Workflow</h3>
+            <ul class="lab-checklist" id="pr-checklist"></ul>
+          </article>
+        </div>
+
+        <!-- Editable Future Project / Writeup Slots -->
+        <div class="future-projects-wrap reveal-up">
+          <div class="future-projects-head">
+            <h3 data-i18n="labs.projectsTitle">Editable Project &amp; Writeup Showcase</h3>
+            <p data-i18n="labs.projectsSubtitle">Prepared slots for upcoming GitHub repositories, lab writeups, and screenshots. Edit them easily inside js/config.js once published.</p>
+          </div>
+          <div class="future-projects-grid" id="future-projects-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         G. INTERACTIVE TERMINAL
+    ==================================================================== -->
+    <section id="terminal" class="section terminal-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow" data-i18n="terminal.eyebrow">05 // INTERACTIVE TERMINAL</span>
+          <h2 class="section-title" data-i18n="terminal.title">Query My Profile via CLI</h2>
+          <p class="section-subtitle" data-i18n="terminal.subtitle">
+            Type a command below or click any quick-command chip to inspect my background, toolkit, and learning focus.
+          </p>
+        </div>
+
+        <div class="terminal-window reveal-up" dir="ltr">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <span class="terminal-title">mahmoud@websec: ~</span>
+            <span class="terminal-env">bash · interactive</span>
+          </div>
+
+          <div class="terminal-output" id="terminal-output" aria-live="polite" tabindex="0"></div>
+
+          <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+            <label for="terminal-input" class="terminal-prompt">mahmoud@websec:~$</label>
+            <input
+              type="text"
+              id="terminal-input"
+              class="terminal-input"
+              spellcheck="false"
+              data-i18n-placeholder="terminal.placeholder"
+              placeholder="Type a command (e.g., whoami, skills, tools, help)..."
+            />
+            <button type="submit" class="terminal-run-btn" data-i18n="terminal.runBtn">Run</button>
+          </form>
+
+          <div class="terminal-chips" aria-label="Quick terminal commands">
+            <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+            <button type="button" class="cmd-chip" data-cmd="about">about</button>
+            <button type="button" class="cmd-chip" data-cmd="skills">skills</button>
+            <button type="button" class="cmd-chip" data-cmd="tools">tools</button>
+            <button type="button" class="cmd-chip" data-cmd="labs">labs</button>
+            <button type="button" class="cmd-chip" data-cmd="vulns">vulns</button>
+            <button type="button" class="cmd-chip" data-cmd="contact">contact</button>
+            <button type="button" class="cmd-chip" data-cmd="help">help</button>
+            <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         H. CONTACT SECTION
+    ==================================================================== -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-banner reveal-up">
+          <span class="eyebrow" data-i18n="contact.eyebrow">06 // CONTACT &amp; CONNECT</span>
+          <h2 class="contact-headline" data-i18n="contact.title">Let's Make the Web Safer.</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">
+            Open to connecting with fellow cybersecurity students, researchers, mentors, and tech communities. Reach out directly via email, phone, or social platforms.
+          </p>
+
+          <!-- Direct Contact Cards (Email & Phone with Copy + Action) -->
+          <div class="direct-contact-grid">
+            <div class="direct-card" data-tilt>
+              <div class="direct-card-top">
+                <span class="direct-icon coral">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M22 6l-10 7L2 6"></path>
+                  </svg>
+                </span>
+                <span class="direct-label" data-i18n="contact.emailLabel">Direct Email</span>
+              </div>
+              <div class="direct-value" dir="ltr">mahmoud22alaa9@gmail.com</div>
+              <div class="direct-actions">
+                <a href="mailto:mahmoud22alaa9@gmail.com" class="btn btn-primary btn-sm" data-i18n="contact.directEmailBtn">Send Email</a>
+                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="mahmoud22alaa9@gmail.com" data-i18n="contact.copyBtn">Copy</button>
+              </div>
+            </div>
+
+            <div class="direct-card" data-tilt>
+              <div class="direct-card-top">
+                <span class="direct-icon cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <span class="direct-label" data-i18n="contact.phoneLabel">Phone / WhatsApp</span>
+              </div>
+              <div class="direct-value" dir="ltr">+20 111 106 4128</div>
+              <div class="direct-actions">
+                <a href="tel:+201111064128" class="btn btn-primary btn-sm" data-i18n="contact.directCallBtn">Call Now</a>
+                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="+20 111 106 4128" data-i18n="contact.copyBtn">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media Grid -->
+          <div class="socials-block">
+            <h3 class="socials-heading" data-i18n="contact.socialsTitle">Social &amp; Developer Profiles</h3>
+            <div class="socials-grid" id="socials-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       I. FOOTER
+  ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong id="footer-name">Mahmoud Alaa Mohamed</strong>
+        <p data-i18n="footer.role">Cybersecurity Student · Web Application Penetration Testing</p>
+      </div>
+
+      <div class="footer-socials" id="footer-socials" aria-label="Social media links"></div>
+
+      <div class="footer-right">
+        <span class="copyright">&copy; <span id="footer-year">2026</span> <span id="footer-copy-name">Mahmoud Alaa Mohamed</span>. <span data-i18n="footer.rights">All rights reserved.</span></span>
+        <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to Top" data-magnetic>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="footer.backToTop">Back to Top</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP & ScrollTrigger (Gracefully degrades if offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Portfolio Configuration & Main Application Script -->
+  <script src="js/config.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
